@@ -1,0 +1,258 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Архив новостей - Новостной портал{% endblock %}
+
+{% block extra_css %}
+<style>
+    .archive-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    
+    .archive-header h1 {
+        font-size: 42px;
+        color: #667eea;
+        margin-bottom: 15px;
+    }
+    
+    .stats-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+    
+    .stat-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 25px;
+        border-radius: 12px;
+        text-align: center;
+    }
+    
+    .stat-number {
+        font-size: 36px;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+    
+    .stat-label {
+        font-size: 16px;
+        opacity: 0.9;
+    }
+    
+    .section-title {
+        font-size: 28px;
+        color: #667eea;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 3px solid #667eea;
+    }
+    
+    .authors-section {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 30px;
+        border-radius: 12px;
+        margin-bottom: 40px;
+    }
+    
+    .authors-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+    }
+    
+    .author-item {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .author-name {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 5px;
+    }
+    
+    .author-count {
+        color: #667eea;
+        font-size: 20px;
+        font-weight: bold;
+    }
+    
+    .monthly-section {
+        margin-bottom: 40px;
+    }
+    
+    .month-group {
+        margin-bottom: 30px;
+    }
+    
+    .month-title {
+        font-size: 22px;
+        color: #667eea;
+        margin-bottom: 15px;
+        padding: 10px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        border-radius: 8px;
+    }
+    
+    .archive-posts {
+        margin-top: 40px;
+    }
+    
+    .archive-post-item {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        border-left: 4px solid #667eea;
+        transition: transform 0.3s;
+    }
+    
+    .archive-post-item:hover {
+        transform: translateX(5px);
+    }
+    
+    .archive-post-item h3 {
+        color: #333;
+        margin-bottom: 10px;
+    }
+    
+    .archive-post-meta {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+    
+    .archive-post-excerpt {
+        color: #555;
+        line-height: 1.6;
+    }
+    
+    .read-link {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s;
+    }
+    
+    .read-link:hover {
+        color: #764ba2;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #666;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="archive-header">
+    <h1>📚 Архив новостей</h1>
+    <p style="font-size: 20px; color: #666;">Статистика и все публикации на одной странице</p>
+</div>
+
+<div class="stats-section">
+    <div class="stat-card">
+        <div class="stat-number">{{ total_posts }}</div>
+        <div class="stat-label">Всего новостей</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ authors_stats|length }}</div>
+        <div class="stat-label">Активных авторов</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ monthly_posts|length }}</div>
+        <div class="stat-label">Месяцев публикаций</div>
+    </div>
+</div>
+
+{% if authors_stats %}
+<div class="authors-section">
+    <h2 class="section-title">👥 Топ авторов</h2>
+    <div class="authors-list">
+        {% for author_stat in authors_stats %}
+        <div class="author-item">
+            <div class="author-name">{{ author_stat.author }}</div>
+            <div class="author-count">{{ author_stat.count }}</div>
+            <div style="font-size: 12px; color: #999;">публикаций</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if monthly_posts %}
+<div class="monthly-section">
+    <h2 class="section-title">📅 Новости по месяцам</h2>
+    {% for month_key, month_posts in monthly_posts.items %}
+    <div class="month-group">
+        <div class="month-title">
+            📆 {{ month_key|slice:":4" }} год, 
+            {% if month_key|slice:"5:" == "01" %}Январь
+            {% elif month_key|slice:"5:" == "02" %}Февраль
+            {% elif month_key|slice:"5:" == "03" %}Март
+            {% elif month_key|slice:"5:" == "04" %}Апрель
+            {% elif month_key|slice:"5:" == "05" %}Май
+            {% elif month_key|slice:"5:" == "06" %}Июнь
+            {% elif month_key|slice:"5:" == "07" %}Июль
+            {% elif month_key|slice:"5:" == "08" %}Август
+            {% elif month_key|slice:"5:" == "09" %}Сентябрь
+            {% elif month_key|slice:"5:" == "10" %}Октябрь
+            {% elif month_key|slice:"5:" == "11" %}Ноябрь
+            {% else %}Декабрь
+            {% endif %}
+            ({{ month_posts|length }} новостей)
+        </div>
+        {% for post in month_posts|slice:":5" %}
+        <div class="archive-post-item">
+            <h3>{{ post.title }}</h3>
+            <div class="archive-post-meta">
+                👤 {{ post.author }} | 📅 {{ post.published_date|date:"d.m.Y H:i" }}
+            </div>
+            <div class="archive-post-excerpt">
+                {{ post.text|truncatewords:30|linebreaks }}
+            </div>
+            <a href="{% url 'post_detail' pk=post.pk %}" class="read-link">Читать полностью →</a>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if posts %}
+<div class="archive-posts">
+    <h2 class="section-title">📋 Все публикации</h2>
+    {% for post in posts %}
+    <div class="archive-post-item">
+        <h3>{{ post.title }}</h3>
+        <div class="archive-post-meta">
+            <strong>Автор:</strong> {{ post.author }} | 
+            <strong>Опубликовано:</strong> {{ post.published_date|date:"d.m.Y H:i" }}
+        </div>
+        <div class="archive-post-excerpt">
+            {{ post.text|truncatewords:40|linebreaks }}
+        </div>
+        <a href="{% url 'post_detail' pk=post.pk %}" class="read-link">Читать полностью →</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <h2>📭 Архив пока пуст</h2>
+    <p>Пока нет опубликованных новостей</p>
+    <div style="margin-top: 20px;">
+        <a href="{% url 'post_new' %}" class="btn">➕ Добавить первую новость</a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+

@@ -1,0 +1,201 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}О нас - Новостной портал{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    
+    .about-header h1 {
+        font-size: 42px;
+        color: #667eea;
+        margin-bottom: 15px;
+    }
+    
+    .about-section {
+        margin-bottom: 40px;
+    }
+    
+    .about-section h2 {
+        color: #667eea;
+        font-size: 28px;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 3px solid #667eea;
+    }
+    
+    .about-section p {
+        font-size: 18px;
+        line-height: 1.8;
+        color: #555;
+        margin-bottom: 15px;
+    }
+    
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+    }
+    
+    .feature-card {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 25px;
+        border-radius: 12px;
+        text-align: center;
+        transition: transform 0.3s;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .feature-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+    
+    .feature-card h3 {
+        color: #333;
+        margin-bottom: 10px;
+    }
+    
+    .feature-card p {
+        color: #666;
+        font-size: 16px;
+    }
+    
+    .team-section {
+        margin-top: 40px;
+    }
+    
+    .timeline {
+        margin-top: 30px;
+    }
+    
+    .timeline-item {
+        padding-left: 30px;
+        border-left: 3px solid #667eea;
+        margin-bottom: 25px;
+        position: relative;
+    }
+    
+    .timeline-item::before {
+        content: '●';
+        position: absolute;
+        left: -8px;
+        color: #667eea;
+        font-size: 20px;
+    }
+    
+    .timeline-item h3 {
+        color: #333;
+        margin-bottom: 8px;
+    }
+    
+    .timeline-item p {
+        color: #666;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="about-header">
+    <h1>О нашем новостном портале</h1>
+    <p style="font-size: 20px; color: #666;">Ваш надежный источник актуальных новостей</p>
+</div>
+
+<div class="about-section">
+    <h2>📖 Кто мы?</h2>
+    <p>
+        Добро пожаловать на наш новостной портал! Мы создали этот сайт, чтобы предоставить вам 
+        удобную платформу для обмена актуальной информацией и новостями. Наша миссия - сделать 
+        процесс публикации и чтения новостей максимально простым и доступным.
+    </p>
+    <p>
+        Мы верим в свободу слова и право каждого человека делиться важной информацией. 
+        Наш портал открыт для всех, кто хочет поделиться интересными событиями, мыслями или новостями.
+    </p>
+</div>
+
+<div class="about-section">
+    <h2>✨ Что мы предлагаем?</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📰</div>
+            <h3>Актуальные новости</h3>
+            <p>Публикуйте и читайте самые свежие новости и события</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">👥</div>
+            <h3>Сообщество авторов</h3>
+            <p>Присоединяйтесь к сообществу активных авторов и читателей</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Удобный поиск</h3>
+            <p>Быстро находите интересующие вас темы и новости</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Статистика</h3>
+            <p>Отслеживайте активность и популярность публикаций</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Быстрая публикация</h3>
+            <p>Простой и интуитивный интерфейс для добавления новостей</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎨</div>
+            <h3>Современный дизайн</h3>
+            <p>Красивый и удобный интерфейс для комфортного чтения</p>
+        </div>
+    </div>
+</div>
+
+<div class="about-section">
+    <h2>🚀 Наша история</h2>
+    <div class="timeline">
+        <div class="timeline-item">
+            <h3>2024 - Запуск платформы</h3>
+            <p>Мы запустили наш новостной портал с современными технологиями и удобным интерфейсом</p>
+        </div>
+        <div class="timeline-item">
+            <h3>2024 - Развитие сообщества</h3>
+            <p>Привлечение активных авторов и постоянных читателей, рост аудитории</p>
+        </div>
+        <div class="timeline-item">
+            <h3>Будущее - Новые возможности</h3>
+            <p>Мы планируем добавить категории, теги, комментарии и многое другое</p>
+        </div>
+    </div>
+</div>
+
+<div class="about-section">
+    <h2>🎯 Наши ценности</h2>
+    <ul style="font-size: 18px; line-height: 2; color: #555; padding-left: 25px;">
+        <li><strong>Доступность</strong> - Мы открыты для всех</li>
+        <li><strong>Качество</strong> - Стремимся к высокому качеству контента</li>
+        <li><strong>Простота</strong> - Удобство использования - наш приоритет</li>
+        <li><strong>Инновации</strong> - Постоянное улучшение платформы</li>
+        <li><strong>Сообщество</strong> - Создание активного сообщества авторов и читателей</li>
+    </ul>
+</div>
+
+<div class="about-section">
+    <h2>🤝 Присоединяйтесь к нам!</h2>
+    <p>
+        Станьте частью нашего сообщества! Публикуйте свои новости, делитесь мыслями и 
+        присоединяйтесь к обсуждениям. Мы рады каждому новому участнику!
+    </p>
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="{% url 'post_new' %}" class="btn">➕ Начать публиковать</a>
+        <a href="{% url 'contacts' %}" class="btn btn-secondary">📧 Связаться с нами</a>
+    </div>
+</div>
+{% endblock %}
+

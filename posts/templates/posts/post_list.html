@@ -1,0 +1,232 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Главная - Новостной портал{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-section {
+        text-align: center;
+        padding: 40px 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 15px;
+        margin-bottom: 40px;
+    }
+    
+    .hero-section h1 {
+        font-size: 48px;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .hero-section p {
+        font-size: 20px;
+        opacity: 0.9;
+    }
+    
+    .stats {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 20px;
+    }
+    
+    .stat-item {
+        background: rgba(255,255,255,0.2);
+        padding: 15px 30px;
+        border-radius: 10px;
+    }
+    
+    .stat-number {
+        font-size: 32px;
+        font-weight: bold;
+    }
+    
+    .latest-section {
+        margin-bottom: 40px;
+    }
+    
+    .section-title {
+        font-size: 28px;
+        color: #667eea;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 3px solid #667eea;
+    }
+    
+    .posts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+    
+    .post-card {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        border-left: 4px solid #667eea;
+    }
+    
+    .post-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    }
+    
+    .post-card h3 {
+        color: #333;
+        margin-bottom: 12px;
+        font-size: 20px;
+    }
+    
+    .post-card .post-meta {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+    
+    .post-card .post-excerpt {
+        color: #555;
+        line-height: 1.6;
+        margin-bottom: 15px;
+    }
+    
+    .read-more-link {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s;
+    }
+    
+    .read-more-link:hover {
+        color: #764ba2;
+    }
+    
+    .all-posts {
+        margin-top: 40px;
+    }
+    
+    .post-item {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        border-left: 4px solid #667eea;
+        transition: transform 0.3s;
+    }
+    
+    .post-item:hover {
+        transform: translateX(5px);
+    }
+    
+    .post-item h2 {
+        color: #333;
+        margin-bottom: 10px;
+    }
+    
+    .post-item .post-meta {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+    
+    .post-item .post-text {
+        color: #555;
+        line-height: 1.8;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #666;
+    }
+    
+    .empty-state h2 {
+        color: #999;
+        margin-bottom: 15px;
+    }
+    
+    .cta-button {
+        text-align: center;
+        margin: 30px 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <h1>📰 Добро пожаловать!</h1>
+    <p>Ваш источник актуальных новостей и информации</p>
+    <div class="stats">
+        <div class="stat-item">
+            <div class="stat-number">{{ total_posts }}</div>
+            <div>Новостей опубликовано</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">{{ latest_posts|length }}</div>
+            <div>Последние новости</div>
+        </div>
+    </div>
+</div>
+
+{% if latest_posts %}
+<div class="latest-section">
+    <h2 class="section-title">🔥 Последние новости</h2>
+    <div class="posts-grid">
+        {% for post in latest_posts %}
+        <div class="post-card">
+            <h3>{{ post.title }}</h3>
+            <div class="post-meta">
+                👤 {{ post.author }} | 📅 {{ post.published_date|date:"d.m.Y" }}
+            </div>
+            <div class="post-excerpt">
+                {{ post.text|truncatewords:20|linebreaks }}
+            </div>
+            <a href="{% url 'post_detail' pk=post.pk %}" class="read-more-link">
+                Читать полностью →
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if posts|length > 3 %}
+<div class="all-posts">
+    <h2 class="section-title">📋 Все новости</h2>
+    
+    {% for post in posts %}
+    <div class="post-item">
+        <h2>{{ post.title }}</h2>
+        <div class="post-meta">
+            <strong>Автор:</strong> {{ post.author }} | 
+            <strong>Опубликовано:</strong> {{ post.published_date|date:"d.m.Y H:i" }}
+        </div>
+        <div class="post-text">
+            {{ post.text|linebreaks|truncatewords:50 }}
+        </div>
+        <a href="{% url 'post_detail' pk=post.pk %}" class="read-more-link">
+            Читать полностью →
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% elif posts|length == 0 %}
+<div class="empty-state">
+    <h2>📭 Пока нет опубликованных новостей</h2>
+    <p>Будьте первым, кто добавит новость!</p>
+    <div class="cta-button">
+        <a href="{% url 'post_new' %}" class="btn">➕ Добавить первую новость</a>
+    </div>
+</div>
+{% endif %}
+
+{% if posts|length > 0 %}
+<div class="cta-button">
+    <a href="{% url 'post_new' %}" class="btn">➕ Добавить новую новость</a>
+</div>
+{% endif %}
+{% endblock %}
